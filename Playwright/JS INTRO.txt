@@ -1,0 +1,37 @@
+1. What is JavaScript?
+
+JavaScript (JS) is a high-level, dynamically typed programming language mainly used to make web applications interactive.
+
+In SDET automation, we use JavaScript to write:
+
+Playwright test scripts
+Assertions
+Functions and reusable utilities
+API automation
+Test-data handling
+Async operations using Promise and async/await
+
+Interview definition
+
+JavaScript is a high-level, dynamically typed, single-threaded programming language. 
+It uses an event loop and asynchronous programming model to handle non-blocking operations efficiently. 
+I use JavaScript with Playwright for UI and API test automation.
+======================================================================================================================================================================
+
+
+Originally, JavaScript was primarily executed inside browsers.
+Chrome uses the V8 JavaScript engine.
+But JavaScript can also run outside the browser using runtimes such as Node.js.
+JavaScript is the language. Node.js is one environment where JavaScript can run.
+
+======================================================================================================================================================================
+
+Node.js is NOT a programming language.
+Node.js is a JavaScript runtime environment that allows JavaScript code to execute outside the browser.
+
+Interview answer
+Node.js is an open-source JavaScript runtime built on the V8 engine. 
+It allows us to execute JavaScript outside the browser and provides APIs for filesystem access, networking, processes, and other OS-level operations.
+
+======================================================================================================================================================================
+
