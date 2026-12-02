@@ -1,0 +1,167 @@
+Primitive values
+
+string
+number
+boolean
+undefined
+null
+bigint
+symbol
+
+================================================================================================================================================
+
+
+Objects / reference behavior
+
+Object
+Array
+Function
+Date
+Map
+Set
+
+const user = { name: "Hassain" };
+const browsers = ["chromium", "firefox"];
+const login = function () {};
+
+For interviews, the important idea is:
+Primitive values behave like independent values when assigned. Objects are accessed through references to the same object.
+
+
+======================================================================================================================================================
+
+1. Pass by Value
+
+JavaScript is pass-by-value.
+
+For primitive values, the actual primitive value is copied.
+
+Primitive types
+String
+Number
+Boolean
+Undefined
+Null
+BigInt
+Symbol
+
+JavaScript
+let a = 10;
+let b = a; 
+b = 20;
+ 
+console.log(a); // 10
+console.log(b); // 20
+Remember
+Plain Text
+a → 10
+b → 20
+
+Changing b does not affect a.
+
+2. Objects and References
+
+For objects, the value copied is a reference to the object.
+
+Reference-type objects include:
+
+Object
+Array
+Function
+Date
+Map
+Set
+
+
+JavaScript
+const a = { name: "Hassain" };
+const b = a;
+b.name = "John";
+ 
+console.log(a.name); // John
+console.log(b.name); // John
+
+Both variables refer to the same object.
+
+Plain Text
+a ──┐
+├──→ { name: "John" }
+b ──┘
+3. Mutation vs Reassignment
+Mutation
+
+Changes the existing object:
+
+JavaScript
+let a = { name: "Hassain" };
+let b = a;
+ 
+b.name = "John";
+ 
+console.log(a.name); // John
+
+Both see the change because the same object was mutated.
+
+Reassignment
+
+Makes the variable refer to a different object:
+
+JavaScript
+let a = { name: "Hassain" };
+let b = a;
+ 
+b = { name: "John" };
+ 
+console.log(a.name); // Hassain
+console.log(b.name); // John
+
+Now:
+
+Plain Text
+a → { name: "Hassain" }
+ 
+b → { name: "John" }
+4. Important Interview Point ⭐
+
+Avoid saying:
+
+❌ JavaScript primitives are pass-by-value and objects are pass-by-reference.
+
+More accurate:
+
+✅ JavaScript is always pass-by-value. For objects, the value being copied/passed is a reference to the object. Therefore, multiple variables can refer to the same object.
+
+5. Object Copy
+
+This does NOT create a new object:
+
+JavaScript
+const a = { age: 30 };
+const b = a;
+
+Same object.
+
+To create a new top-level object:
+
+JavaScript
+const b = { ...a };
+JavaScript
+const a = { age: 30 };
+const b = { ...a };
+ 
+b.age = 40;
+ 
+console.log(a.age); // 30
+console.log(b.age); // 40
+
+Note: spread creates a shallow copy.
+
+🎯 Interview Answer
+
+Q: Is JavaScript pass-by-value or pass-by-reference?
+
+JavaScript is pass-by-value. For primitives, the primitive value is copied. For objects, the copied value is a reference to the object, so two variables can point to the same underlying object. Therefore, mutating the object through one variable can be seen through the other, while reassigning one variable does not affect the other.
+
+One-line memory trick
+
+Primitive → copy the value. Object → copy the reference value. JavaScript itself is pass-by-value.
