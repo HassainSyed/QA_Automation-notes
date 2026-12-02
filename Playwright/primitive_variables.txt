@@ -1,0 +1,73 @@
+JavaScript provides three main ways to declare variables:
+var
+let
+const
+
+For modern JavaScript/TypeScript and Playwright, you'll mostly use:
+
+JavaScript
+const
+let
+
+and generally avoid var.
+
+
+====================================================================================================================================================================================================
+
+let x;
+console.log(x);
+
+o/p = undefined
+
+JavaScript automatically initializes it to undefined.
+
+But look at this:
+
+console.log(x);
+
+ReferenceError: x is not defined ( when x was never declared )
+
+What's the difference between undefined and not defined?
+
+Ans:
+undefined means the variable exists but currently doesn't have an assigned value.
+not defined normally means JavaScript cannot find that identifier in the accessible scope, resulting in a ReferenceError.
+
+====================================================================================================================================================================================================
+
+var
+
+Old way of declaring variables.
+var name = "Hassain";
+
+
+It can be reassigned:
+var name = "Hassain";
+name = "Syed";
+
+
+And redeclared:
+var name = "Hassain";
+var name = "Syed";
+No declaration error.
+
+====================================================================================================================================================================================================
+
+
+let
+
+let name = "Hassain";
+
+You can reassign it:
+let name = "Hassain";
+name = "Syed"; // ✅
+
+But you cannot redeclare it in the same scope:
+let name = "Hassain";
+let name = "Syed"; // ❌ SyntaxError
+let token;
+token = await getAuthToken();
+
+====================================================================================================================================================================================================
+
+const cannot be reassigned and redclared
